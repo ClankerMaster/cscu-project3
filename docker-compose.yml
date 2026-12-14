@@ -1,0 +1,35 @@
+services:
+  dotnet-api:
+    build: ./dotnet-api
+    container_name: dotnet-api
+    ports:
+      - "8080:8080"
+    networks:
+      - project3-network
+
+  go-api:
+    build: ./go-api
+    container_name: go-api
+    ports:
+      - "9090:9090"
+    networks:
+      - project3-network
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5000:5000"
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+networks:
+  project3-network:
+    name: project3-network
+    driver: bridge
