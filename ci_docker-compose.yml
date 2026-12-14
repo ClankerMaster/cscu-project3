@@ -7,7 +7,13 @@ services:
 
   go-api:
     image: ${DOCKERHUB_USERNAME}/go-api:${IMAGE_TAG}
-    container_name: go-api
+    container_name: go-api-1
+    networks:
+      - project3-network
+
+  go-api-2:
+    image: ${DOCKERHUB_USERNAME}/go-api:${IMAGE_TAG}
+    container_name: go-api-2
     networks:
       - project3-network
 
@@ -32,6 +38,7 @@ services:
       - frontend
       - dotnet-api
       - go-api
+      - go-api-2
     networks:
       - project3-network
 
