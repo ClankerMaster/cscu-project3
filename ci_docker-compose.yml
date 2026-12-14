@@ -1,0 +1,41 @@
+services:
+  dotnet-api:
+    image: ${DOCKERHUB_USERNAME}/dotnet-api:${IMAGE_TAG}
+    container_name: dotnet-api
+    networks:
+      - project3-network
+
+  go-api:
+    image: ${DOCKERHUB_USERNAME}/go-api:${IMAGE_TAG}
+    container_name: go-api
+    networks:
+      - project3-network
+
+  frontend:
+    image: ${DOCKERHUB_USERNAME}/frontend:${IMAGE_TAG}
+    container_name: frontend
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+  nginx:
+    image: ${DOCKERHUB_USERNAME}/nginx:${IMAGE_TAG}
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - dotnet-api
+      - go-api
+    networks:
+      - project3-network
+
+networks:
+  project3-network:
+    name: project3-network
+    driver: bridge
